@@ -62,7 +62,7 @@ void rescale(cv::Mat &output, Configuration &config)
             int end_row = std::min(i + config.guide_size, output.rows - config.guide_size - 4);
             int end_col = std::min(j + config.guide_size, output.cols - config.guide_size - 4);
 
-            output.at<float>(i, j) /= (end_row - start_row + 1) * (end_col - start_col + 1);
+            output.at<float>(i, j) /= fmax(1.0, (end_row - start_row + 1) * (end_col - start_col + 1));
         }
     }
 }
